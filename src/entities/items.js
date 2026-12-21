@@ -10,13 +10,14 @@ import { isCollidingWithObstacles } from "../core/collision.js";
 const ITEM_VISUALS = {
   clue: { color: "#F4D03F", size: 9 }, // warm yellow
   marker: { color: "#5DADE2", size: 10 }, // blue
-  fragment: { color: "#AF7AC5", size: 9 }, // purple (mystery)
+  rope: { color: "#B9925A", size: 10 }, // salt-bleached hemp
   sign: { color: "#58D68D", size: 11 }, // green
+  stallsign: { color: "#58D68D", size: 11 }, // green
   litter: { color: "#AAB7B8", size: 9 }, // gray
   light: { color: "#F7DC6F", size: 10 }, // pale gold
   ball: { color: "#EC7063", size: 8 }, // red
   notice: { color: "#F5B041", size: 9 }, // orange
-  bell: { color: "#FAD7A0", size: 11 }, // antique brass
+  clapper: { color: "#5D5A55", size: 11 }, // old iron
   photo: { color: "#E8ECEF", size: 10 }, // camera-flash white
 };
 
@@ -25,16 +26,17 @@ const ITEM_VISUALS = {
 const PICKUP_CLEARANCE = 34;
 
 // Where each item belongs, so the world agrees with the quest text:
-// bell fragments wash up along the shoreline and forest edge, the
-// keeper's things lie around the lighthouse, route markers head toward
-// the point, signs and street lights live at roadsides, litter and
-// notices collect around buildings.
+// lengths of the old bell rope wash up along the shoreline and forest
+// edge, the keeper's things and the bell's clapper lie around the
+// lighthouse, route markers head toward the point, signs and street
+// lights live at roadsides, litter and notices collect around buildings.
 const PLACEMENT = {
-  fragment: "shoreline",
+  rope: "shoreline",
   clue: "lighthouse",
-  bell: "lighthouse",
+  clapper: "lighthouse",
   marker: "verge-sw",
   sign: "verge",
+  stallsign: "verge",
   light: "verge",
   litter: "yard",
   notice: "yard",
@@ -162,15 +164,23 @@ export function spawnQuestItems(npc, itemsArray, world = {}) {
     );
   };
 
+  // Each thing found can carry its own line: what it is, what it says
+  const lines = npc.quest.params?.itemLines || [];
+  const spawned = [];
+
   const push = (x, y) => {
-    itemsArray.push({
+    const item = {
       id: itemId,
       x,
       y,
       size,
       color: visual.color,
       collected: false,
-    });
+      quest: npc.quest.id,
+      text: lines[spawned.length] || null,
+    };
+    itemsArray.push(item);
+    spawned.push(item);
   };
 
   for (let i = 0; i < amount; i++) {
@@ -202,4 +212,6 @@ export function spawnQuestItems(npc, itemsArray, world = {}) {
       console.warn(`Could not place item ${itemId} in the world safely.`);
     }
   }
+
+  return spawned;
 }

@@ -5,43 +5,50 @@
     "hidden": true,
     "dialog": [
       "The lighthouse keeper?",
-      "He didn’t leave town.",
-      "He just… stopped being seen.",
-      "He fixed my bicycle chain once. Never said a word the whole time. Best repair I ever had."
+      "He never left town. He just stopped coming down the hill.",
+      "He fixed my bicycle chain once. Didn't say a word the whole time. Best repair I ever had.",
+      "He drops things on the rocks up there and never comes back for them. Have a look around the lighthouse."
     ],
     "stageDialog": {
       "bell": [
-        "First night in years I slept with the window open.",
+        "First night in years I'll sleep with the window open.",
         "Just in case it rings again."
       ]
     },
     "postQuestDialog": [
-      "You found his things?",
-      "Then he was still trying to do his job.",
-      "Even after everyone else moved on.",
-      "I've heard that Hlokomela may know more."
+      "So he's still writing it all down.",
+      "Still doing his job, with nobody watching.",
+      "Hlokomela looks after the bottom of the path up there. Start with her."
     ],
     "quest": {
       "id": "mystery_keeper_clues",
-      "description": "Recover belongings left behind by the lighthouse keeper.",
+      "description": "Find three of the keeper's things on the ground around the lighthouse.",
       "type": "collect",
-      "params": { "item": "clue", "amount": 3 },
+      "params": {
+        "item": "clue",
+        "amount": 3
+      },
       "rewardScore": 25,
       "unlockNPC": "hlokomela",
-      "unlockText": "The keeper never left town. Hlokomela tends what's left of the paths going up to the light."
+      "unlockText": "Hlokomela tends the old path up to the light.",
+      "itemLines": [
+        "📒 A ledger page, wet and wrinkled. Boat names and times, all in the same small, neat hand.",
+        "🔧 A spanner worn smooth where a hand holds it. Someone still uses this.",
+        "📒 Another ledger page. The dates on this one are from last month."
+      ]
     }
   },
   {
     "id": "lerato",
     "name": "Lerato",
     "dialog": [
-      "I miss the smell of rain along the cliffs.",
-      "Storms come fast, then disappear into the bay.",
-      "The coast really shows its moods here."
+      "My washing's been on the line three days. Every time it's nearly dry, the fog comes back.",
+      "Storms come in fast off the bay, then they're gone before you've found the umbrella.",
+      "If you see a towel in a tree, it's mine."
     ],
     "stageDialog": {
       "fragments": [
-        "People say Nandi found pieces of the old bell.",
+        "People say Nandi found the old bell rope on the beach.",
         "She always heard the weather before the rest of us did.",
         "Maybe some people just listen better."
       ]
@@ -51,9 +58,9 @@
     "id": "sipho",
     "name": "Sipho",
     "dialog": [
-      "Nothing beats a braai by the seaside.",
-      "Everyone debates which boerewors brand is best.",
-      "As long as the fire is hot, the day’s a win."
+      "Nothing beats a braai by the water.",
+      "My cousin swears by one brand of boerewors. He's wrong, but I let him talk.",
+      "As long as the fire's hot, the day's a win."
     ],
     "stageDialog": {
       "keeper": [
@@ -67,9 +74,8 @@
     "id": "nomsa",
     "name": "Nomsa",
     "dialog": [
-      "The wind off the ocean is fierce.",
-      "One second calm, next your hat sails away.",
-      "Still, the view over the cliffs makes it worth it."
+      "The wind took my hat again this morning. Third one this year.",
+      "If you ride past a blue hat with a yellow band, it's not a gift. It's mine."
     ]
   },
   {
@@ -77,50 +83,55 @@
     "name": "Kagiso",
     "hidden": true,
     "dialog": [
-      "You’re asking about the bell?",
-      "It wasn’t for ships. It was for people.",
-      "When someone didn’t come home… it rang.",
-      "Nineteen strokes for a boat overdue. I used to count them against my window."
+      "You're asking about the bell?",
+      "It wasn't for ships. It was for people.",
+      "When a boat was late, the keeper rang it, and everyone went down to the water to wait.",
+      "Nineteen strokes for a boat overdue. Three for a safe return. I used to count them from my bed."
     ],
     "stageDialog": {
       "bell": [
         "Nineteen strokes for a boat overdue. Three for a safe return.",
-        "Last night I counted three.",
+        "Just now I counted three.",
         "Somebody up there remembered the code."
       ]
     },
     "postQuestDialog": [
-      "I’m glad someone still listens.",
-      "Places don’t forget things.",
-      "People do.",
-      "I've heard that Thabo may know more."
+      "Those markers showed people the quickest way to the water when the bell went.",
+      "Places don't forget things. People do.",
+      "Thabo knew the keeper, back when anyone did."
     ],
     "quest": {
       "id": "mystery_old_routes",
-      "description": "Find remnants of the town’s old emergency paths.",
+      "description": "Find the old emergency route markers on the roads toward the point.",
       "type": "collect",
-      "params": { "item": "marker", "amount": 2 },
+      "params": {
+        "item": "marker",
+        "amount": 2
+      },
       "rewardScore": 20,
       "unlockNPC": "thabo",
-      "unlockText": "The old routes all lead toward the point. Thabo knew the keeper, back when there was a keeper."
+      "unlockText": "The old routes all lead toward the point. Thabo knew the keeper.",
+      "itemLines": [
+        "🚩 An old route marker, the red paint nearly gone. Its arrow points toward the lighthouse.",
+        "🚩 Another marker, knocked flat in the grass. It reads LIGHT 1 KM."
+      ]
     }
   },
   {
     "id": "zanele",
     "name": "Zanele",
     "dialog": [
-      "Local music by the waves lifts the spirit.",
-      "The rhythm makes your feet chase the shoreline.",
-      "You can’t help but move with it."
+      "There's a man by the shacks who plays guitar on an upturned boat every Friday.",
+      "Two strings are missing. Nobody's told him.",
+      "Nobody wants him to stop, either."
     ]
   },
   {
     "id": "musa",
     "name": "Musa",
     "dialog": [
-      "The beaches here are peaceful, with warm water and warmer smiles.",
-      "Just don’t forget sun protection.",
-      "The tide and the people are what make it magical."
+      "Water's warm today. Bluebottles are out, though.",
+      "Vinegar for the sting. Not the other thing my uncle tells people."
     ],
     "stageDialog": {
       "bell": [
@@ -134,18 +145,18 @@
     "id": "anele",
     "name": "Anele",
     "dialog": [
-      "Hiking the coastal cliffs clears the mind.",
-      "The cliffs make you feel small, yet part of something larger.",
-      "Adventure is all around here if you look."
+      "I walk out to the rocks at the point every morning before work.",
+      "The lighthouse looks closer than it is. Don't trust it.",
+      "Takes forty minutes. Feels like ten."
     ]
   },
   {
     "id": "vusi",
     "name": "Vusi",
     "dialog": [
-      "Even small power outages reveal our patience.",
-      "Cooking on gas becomes an art.",
-      "You have to laugh and enjoy the moment."
+      "Load shedding again tonight, they say.",
+      "My wife cooks on gas and won't hear a word against it.",
+      "Honestly, the food's better in the dark."
     ],
     "stageDialog": {
       "bell": [
@@ -159,57 +170,67 @@
     "id": "busisiwe",
     "name": "Busisiwe",
     "dialog": [
-      "Hearing different languages on the wind is beautiful.",
-      "They connect people, even strangers.",
-      "Our town has many voices waiting to be heard."
+      "In my house we speak three languages at supper, sometimes all in one sentence.",
+      "My grandson answers in a fourth. It's called sulking."
     ]
   },
   {
     "id": "sibusiso",
     "name": "Sibusiso",
     "dialog": [
-      "The taxis are the heartbeat of our town.",
-      "Without them, the coast is silent.",
-      "Finding lost signs keeps life moving smoothly."
+      "The taxis keep this town moving.",
+      "Somebody pinched the route sign off its pole.",
+      "Now every new driver goes the long way round and blames me."
     ],
     "postQuestDialog": [
-      "You recovered the missing route sign?",
-      "Drivers won’t argue at the harbor anymore.",
-      "You’ve kept the rhythm of the town alive."
+      "You found the route sign?",
+      "The drivers can stop arguing about which way is quicker.",
+      "Well. They'll argue less."
     ],
     "quest": {
       "id": "taxi_route_help",
-      "description": "Locate the missing taxi route sign to help the early commuters navigate the coastal roads.",
+      "description": "Find the missing taxi route sign somewhere along the roads.",
       "type": "collect",
-      "params": { "item": "sign", "amount": 1 },
-      "rewardScore": 5
+      "params": {
+        "item": "sign",
+        "amount": 1
+      },
+      "rewardScore": 5,
+      "itemLines": [
+        "🪧 The taxi route sign: TOWN, BAY, MAIN RD. Somebody's been using it as a braai grid."
+      ]
     }
   },
   {
     "id": "palesa",
     "name": "Palesa",
     "dialog": [
-      "Spring here paints the cliffs in gold and violet.",
-      "The wildflowers sway with the breeze.",
-      "It’s like walking through a living painting."
+      "The fynbos along the gravel road flowers in spring, gold and purple.",
+      "I've been trying to paint it for six years.",
+      "Every year it wins."
     ]
   },
   {
     "id": "andile",
     "name": "Andile",
     "dialog": [
-      "Soccer brings the town together.",
-      "Even the seagulls pause when the ball rolls by.",
-      "It’s chaos, laughter, and cheers in one field."
-    ]
+      "The pitch is dirt, the goals are two poles and a prayer, and nobody keeps score.",
+      "Everybody knows the score."
+    ],
+    "stageDialog": {
+      "routes": [
+        "One of those old red markers used to be our goalpost.",
+        "If you're collecting them, I'll find another pole."
+      ]
+    }
   },
   {
     "id": "kgotso",
     "name": "Kgotso",
     "dialog": [
-      "Evenings on the cliffs are calm.",
-      "Watching the sun set over the waves is enough for reflection.",
-      "Peace lives here if you stop and look."
+      "I sit on the rocks by the bay most evenings.",
+      "The sun goes down and the lighthouse doesn't come on. Hasn't for years.",
+      "I still look for it. Habit, I suppose."
     ],
     "stageDialog": {
       "fragments": [
@@ -223,15 +244,14 @@
     "id": "nandi",
     "name": "Nandi",
     "dialog": [
-      "Some nights, when the fog rolls in, I hear a bell.",
-      "Not from the harbor. From somewhere deeper.",
-      "People say it’s just the sea, but it feels… intentional."
+      "You found the place, then. Kettle's on whenever you're done.",
+      "Some nights, when the fog comes in, I hear a bell. Not from town. From out past the point.",
+      "I know what I said on the phone. Humour me. Have a look along the beach and under the trees by the water."
     ],
     "postQuestDialog": [
-      "You found something, didn’t you?",
-      "That sound… it wasn’t just in my head.",
-      "Maybe the town is trying to remember.",
-      "I've heard that Kagiso may know more."
+      "That's bell rope. Nobody's used rope that thick since the boats went over to engines.",
+      "So it's real. I wasn't hearing things.",
+      "Kagiso's old enough to remember what the bell was for. Ask him."
     ],
     "epilogueDialog": [
       "You heard it too, right? The whole town did.",
@@ -241,21 +261,27 @@
     ],
     "quest": {
       "id": "mystery_bell_fragments",
-      "description": "Search the shoreline and forest edge for traces of the bell.",
+      "description": "Search the shoreline and the trees by the water for anything from the old bell.",
       "type": "collect",
-      "params": { "item": "fragment", "amount": 2 },
+      "params": {
+        "item": "rope",
+        "amount": 2
+      },
       "rewardScore": 15,
       "unlockNPC": "kagiso",
-      "unlockText": "The fragments are real. Nandi wasn't imagining it. Kagiso, they say, remembers what the bell was for."
+      "unlockText": "The rope is real. Nandi wasn't imagining it. Kagiso remembers what the bell was for.",
+      "itemLines": [
+        "🪢 A length of old rope, thick as your wrist and bleached white by salt. Someone spliced the end by hand.",
+        "🪢 More rope, caught in the roots by the water. A brass tag on it is stamped BELL."
+      ]
     }
   },
   {
     "id": "themba",
     "name": "Themba",
     "dialog": [
-      "Driving along winding coastal roads teaches focus.",
-      "Every turn matters, every view is a reward.",
-      "City driving feels easy after this.",
+      "I taught half this town to drive on these roads.",
+      "If you can do the gravel in the rain, you can drive anywhere.",
       "Mind the potholes, though. The municipality stopped counting them years ago."
     ],
     "postQuestDialog": [
@@ -268,7 +294,10 @@
       "id": "report_potholes",
       "description": "Photograph 4 of the worst potholes for the municipality's roads desk.",
       "type": "collect",
-      "params": { "item": "photo", "amount": 4 },
+      "params": {
+        "item": "photo",
+        "amount": 4
+      },
       "rewardScore": 12
     }
   },
@@ -276,27 +305,33 @@
     "id": "ayanda",
     "name": "Ayanda",
     "dialog": [
-      "Elder stories whisper lessons without lectures.",
-      "Along the cliffs, the wind carries them far.",
-      "You remember them long after you hear them."
-    ]
+      "My grandmother told stories that took a week to finish.",
+      "She'd stop every night right at the good part.",
+      "I do the same to my grandchildren. They hate it."
+    ],
+    "stageDialog": {
+      "routes": [
+        "My grandmother ran those routes when the bell went. Barefoot, with a paraffin lamp.",
+        "You're finding the old markers? Good.",
+        "Somebody should remember the way."
+      ]
+    }
   },
   {
     "id": "mandla",
     "name": "Mandla",
     "dialog": [
-      "Strength is more than muscle.",
-      "Enduring challenges along the coast builds resilience.",
-      "Our town teaches it quietly to everyone."
+      "I carried three hundred bags of cement up from the main road for my brother's house.",
+      "Now his roof leaks. He says that's my fault too."
     ]
   },
   {
     "id": "noluthando",
     "name": "Noluthando",
     "dialog": [
-      "Kindness travels further than the tides.",
-      "A smile or greeting brightens the busiest street.",
-      "Ubuntu is alive here, if you care to see it."
+      "Everybody waves here. Even the taxis, sort of.",
+      "Two hoots means hello. One means get out of the road.",
+      "You'll learn which one you're getting."
     ]
   },
   {
@@ -305,39 +340,46 @@
     "hidden": true,
     "dialog": [
       "No one walks up there anymore.",
-      "Paths don’t vanish on their own.",
-      "They disappear when people stop caring.",
+      "Paths don't vanish on their own.",
+      "They go when people stop using them.",
       "I sweep the bottom steps out of habit. Someone keeps sweeping the top ones."
     ],
     "stageDialog": {
       "bell": [
-        "I went up this morning.",
+        "I went up after it rang.",
         "Both sets of steps were swept."
       ]
     },
     "postQuestDialog": [
-      "The path feels open again.",
-      "Like it’s breathing.",
+      "The path's open again.",
       "Thank you for that.",
-      "I've heard that the lighthouse keeper may know more."
+      "Go on up. I think he's expecting you."
     ],
     "quest": {
       "id": "mystery_clear_path",
-      "description": "Restore the forgotten markers leading to the lighthouse.",
+      "description": "Put back the markers on the path up to the lighthouse.",
       "type": "collect",
-      "params": { "item": "marker", "amount": 3 },
+      "params": {
+        "item": "marker",
+        "amount": 3
+      },
       "rewardScore": 30,
       "unlockNPC": "lighthouse_keeper",
-      "unlockText": "The path to the lighthouse is open. Someone is still up there."
+      "unlockText": "The path to the lighthouse is open. Someone is up there.",
+      "itemLines": [
+        "🚩 A path marker, pulled up and thrown in the bush. Back it goes.",
+        "🚩 This one still has its reflector. It'll catch the light again.",
+        "🚩 The last marker. From here you can see the top steps, swept clean."
+      ]
     }
   },
   {
     "id": "thandi",
     "name": "Thandi",
     "dialog": [
-      "Early mornings along the coast are quiet.",
-      "The town wakes with the sunrise and the waves.",
-      "Notice the little details others miss."
+      "I'm up before the gulls most days.",
+      "Coffee on the step, and the whole town still asleep.",
+      "Best hour of the day. Don't tell anyone."
     ],
     "stageDialog": {
       "path": [
@@ -351,24 +393,32 @@
     "id": "refilwe",
     "name": "Refilwe",
     "dialog": [
-      "The park along the cliffs is forgotten lately.",
-      "Litter dulls its beauty.",
-      "Even small actions can bring life back."
+      "People drop their rubbish behind the houses like the wind will take it somewhere nice.",
+      "It doesn't. It brings it back."
     ],
     "postQuestDialog": [
-      "You picked up the litter?",
-      "The park already feels lighter and alive.",
-      "Thank you for caring.",
-      "You know… Bongani has been fussing over that broken street light for weeks. Maybe you're the one to help him."
+      "You picked it all up?",
+      "Feels like a different street.",
+      "Bongani's been going on about that broken street light for weeks. Maybe you can help him."
     ],
     "quest": {
       "id": "clean_park",
-      "description": "Collect 5 pieces of litter scattered along the park pathways and cliff edge.",
+      "description": "Pick up 5 pieces of litter from around the houses.",
       "type": "collect",
-      "params": { "item": "litter", "amount": 5 },
+      "params": {
+        "item": "litter",
+        "amount": 5
+      },
       "rewardScore": 8,
       "unlockNPC": "bongani",
-      "unlockText": "Refilwe mentioned Bongani, still fussing over a broken street light on the promenade."
+      "unlockText": "Refilwe mentioned Bongani, still going on about a broken street light.",
+      "itemLines": [
+        "🥤 A cooldrink bottle. Of course.",
+        "🍟 A chip packet, licked clean by something.",
+        "🗞️ Last month's newspaper. Taxi fares going up again.",
+        "🥤 Another bottle, same brand. Somebody's habit.",
+        "🧴 An empty sunscreen tube. At least someone was careful."
+      ]
     }
   },
   {
@@ -376,24 +426,28 @@
     "name": "Bongani",
     "hidden": true,
     "dialog": [
-      "Broken street lights make the town feel shadowed.",
-      "This one hasn’t worked for weeks.",
-      "Someone needs to restore it for night safety."
+      "The street light by my house has been out for weeks.",
+      "The kids won't play outside after dark, and I don't blame them."
     ],
     "postQuestDialog": [
-      "You fixed the street light?",
-      "Even one light changes how safe the streets feel.",
-      "The town thanks you.",
-      "Now the children will play out later, though Keabetswe says their balls keep vanishing into the tide."
+      "You fixed the light?",
+      "One light, and the whole street feels different after dark.",
+      "Now the kids will be out later. Keabetswe says their balls keep rolling off down the roads."
     ],
     "quest": {
       "id": "fix_street_light",
-      "description": "Inspect and restore the broken street light along the coastal promenade.",
+      "description": "Find the broken street light along the roads and get it working.",
       "type": "collect",
-      "params": { "item": "light", "amount": 1 },
+      "params": {
+        "item": "light",
+        "amount": 1
+      },
       "rewardScore": 7,
       "unlockNPC": "keabetswe",
-      "unlockText": "Bongani says the children near Keabetswe's stall keep losing their play balls."
+      "unlockText": "Bongani says the children near Keabetswe's stall keep losing their balls.",
+      "itemLines": [
+        "💡 The street light flickers. You give the pole a kick, and it stays on."
+      ]
     }
   },
   {
@@ -401,21 +455,25 @@
     "name": "Keabetswe",
     "hidden": true,
     "dialog": [
-      "The children lost their play balls again. They roll down the streets, some nearly to the tide line.",
+      "The children lost their balls again. They roll off down the roads, some all the way to the gravel.",
       "If you spot any on your rounds, gather them up.",
-      "Leave them at the soccer pitch. That's where the game is."
+      "Leave them at the pitch. That's where the game is."
     ],
     "postQuestDialog": [
       "The balls are back at the pitch?",
       "The kids are already down there playing.",
       "You’ve made their day.",
-      "If only everyone knew how the promenade is coming back to life… Mpho's community board could tell them, if it weren't bare."
+      "If only everyone knew things were looking up. Mpho's community board could tell them, if it weren't bare."
     ],
     "quest": {
       "id": "lost_play_balls",
       "description": "Round up 3 play balls from the streets and drop them off at the soccer pitch.",
       "type": "collect",
-      "params": { "item": "ball", "amount": 3, "dropoff": "pitch" },
+      "params": {
+        "item": "ball",
+        "amount": 3,
+        "dropoff": "pitch"
+      },
       "rewardScore": 3,
       "unlockNPC": "mpho",
       "unlockText": "Keabetswe thinks Mpho could spread the good news, if the community board weren't empty."
@@ -425,21 +483,25 @@
     "id": "samkelo",
     "name": "Samkelo",
     "dialog": [
-      "Vendors along the coast rely on foot traffic.",
-      "Signs guide visitors, but mine blew away last night.",
-      "Without it, customers get lost."
+      "My stall's on the main road.",
+      "The wind took my sign last night. Without it, people walk straight past."
     ],
     "postQuestDialog": [
-      "Your sign is back!",
-      "People can find your stall again.",
-      "The morning feels busy and happy once more."
+      "My sign! People can find me again.",
+      "Come by for a vetkoek. On the house. Once."
     ],
     "quest": {
       "id": "vendor_sign",
-      "description": "Recover the missing vendor sign along the coastal market street.",
+      "description": "Find Samkelo's stall sign, blown off somewhere along the roads.",
       "type": "collect",
-      "params": { "item": "sign", "amount": 1 },
-      "rewardScore": 3
+      "params": {
+        "item": "stallsign",
+        "amount": 1
+      },
+      "rewardScore": 3,
+      "itemLines": [
+        "🪧 SAMKELO'S: VETKOEK, AIRTIME, ODDS AND ENDS. Freshly painted, too."
+      ]
     }
   },
   {
@@ -447,22 +509,28 @@
     "name": "Mpho",
     "hidden": true,
     "dialog": [
-      "The community board shares news for the town.",
-      "Lately, few check it.",
-      "Missing notices mean missed opportunities."
+      "I put the community board up myself. Notices, lost dogs, who's selling what.",
+      "The wind's had them all off again."
     ],
     "postQuestDialog": [
-      "You put the notices back up?",
-      "Everyone can see them again.",
-      "It’s amazing how much that matters.",
-      "A clean park, a bright light, laughing children, and news worth reading… tonight, the promenade celebrates. You made this happen."
+      "You found the notices?",
+      "Back up they go.",
+      "A clean street, a working light, kids on the pitch and news worth reading. Tonight the main road celebrates. You made this happen."
     ],
     "quest": {
       "id": "community_notices",
-      "description": "Post 3 missing community notices along the promenade and market square.",
+      "description": "Gather 3 community notices the wind blew around the houses.",
       "type": "collect",
-      "params": { "item": "notice", "amount": 3 },
-      "rewardScore": 5
+      "params": {
+        "item": "notice",
+        "amount": 3
+      },
+      "rewardScore": 5,
+      "itemLines": [
+        "📌 LOST: brown dog, answers to Captain. Does not answer to Captain.",
+        "📌 CHURCH BAZAAR SATURDAY. Bring a plate. Bring two.",
+        "📌 FOR SALE: fridge, works, mostly. Ask for Mandla."
+      ]
     }
   },
   {
@@ -473,8 +541,9 @@
       "So. Someone finally followed the sound.",
       "I know your face. You stand the way your sister does, like you're already halfway to the next place.",
       "I kept the light long after the town stopped looking up.",
-      "The rope rotted in '09. The winch seized the year after. I kept the ledger anyway. Every boat out, every safe return.",
-      "The old bell needs attention… find it, and let them hear it one more time."
+      "The rope rotted in '09. The winch seized the year after, and the clapper went down the rocks with it.",
+      "On fog nights I hit the bell with a hammer. It doesn't carry past the point.",
+      "Find the clapper. Let them hear it properly, one more time."
     ],
     "postQuestDialog": [
       "You hear that? The whole bay heard it.",
@@ -483,10 +552,16 @@
     ],
     "quest": {
       "id": "mystery_ring_bell",
-      "description": "Restore the old warning bell at the lighthouse.",
+      "description": "Find the bell's clapper on the rocks around the lighthouse.",
       "type": "collect",
-      "params": { "item": "bell", "amount": 1 },
-      "rewardScore": 50
+      "params": {
+        "item": "clapper",
+        "amount": 1
+      },
+      "rewardScore": 50,
+      "itemLines": [
+        "🔔 The clapper, heavy as a brick and rusted where it struck. Up on the gallery, the keeper is already waving you in."
+      ]
     }
   }
 ]

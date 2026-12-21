@@ -294,7 +294,7 @@ document.getElementById("sound-btn")?.addEventListener("click", (e) => {
 const INTRO_TEASES = [
   "Bluebottle Bay. A few streets pinched between the hills and the sea. Too small for most maps.",
   "Named for what the tide leaves on the sand. Prettier than they sting.",
-  "Sipho hasn't missed a night at the lighthouse in thirty years. Nobody's asked him why he started.",
+  "Sipho has argued about boerewors at the same braai for thirty years. He hasn't won once.",
   "Themba keeps a list of every pothole on the main road. The potholes are winning.",
   "Keabetswe's stall opens before the gulls are up.",
   "Samkelo repaints his sign every spring. The sea helps itself to a little every winter.",
@@ -381,6 +381,7 @@ async function loadNPCs() {
             amount: n.quest.params?.amount ?? n.quest.amount,
             item: n.quest.params?.item ?? n.quest.item,
             dropoff: n.quest.params?.dropoff,
+            itemLines: n.quest.itemLines,
             puzzleId: n.quest.puzzleId,
           },
         })
@@ -522,89 +523,11 @@ async function startNewGame() {
     keeper.y = LIGHTHOUSE.y - 42;
   }
 
-  // spawn quest items where their stories say they belong: fragments on
-  // the shoreline and forest edge, the keeper's things around the
-  // lighthouse, markers toward the point, signs and lights at roadsides,
-  // litter and notices around buildings. solidRects keeps everything
-  // reachable; the bay keeps everything dry.
+  // Quest items only go out once someone has asked for them. A run picks
+  // up the town's story where the last one left it: finished quests stay
+  // finished, and anything already promised gets its things put back out.
   items = []; // reset
-  npcs.forEach((npc) => {
-    spawnQuestItems(npc, items, {
-      solid: solidRects,
-      buildings,
-      trees,
-      roads,
-      lighthouse: LIGHTHOUSE,
-      bay: BAY,
-    });
-  });
-
-  // Themba's report-the-potholes quest: photo markers sit on real potholes
-  let photoIdx = 0;
-  items.forEach((item) => {
-    if (item.id === "photo" && potholes.length) {
-      const p = potholes[photoIdx++ % potholes.length];
-      item.x = p.x - item.size / 2;
-      item.y = p.y - item.size / 2;
-    }
-  });
-
-  // The kids' balls rolled off down the streets — scatter them along the
-  // road verges, away from the pitch they need bringing back to
-  items.forEach((item) => {
-    if (item.id !== "ball") return;
-    for (let tries = 0; tries < 300; tries++) {
-      const r = roads[Math.floor(Math.random() * roads.length)];
-      const horiz = r.width > r.height;
-      const off = 14 + Math.random() * 34;
-      const side = Math.random() < 0.5 ? -1 : 1;
-      const x = horiz
-        ? r.x + 40 + Math.random() * (r.width - 80)
-        : side < 0
-          ? r.x - off - item.size
-          : r.x + r.width + off;
-      const y = horiz
-        ? side < 0
-          ? r.y - off - item.size
-          : r.y + r.height + off
-        : r.y + 40 + Math.random() * (r.height - 80);
-      const rect = { x, y, width: item.size, height: item.size };
-      const onPitch =
-        pitch &&
-        rectCollision(rect, {
-          x: pitch.x - 30,
-          y: pitch.y - 30,
-          width: pitch.w + 60,
-          height: pitch.h + 60,
-        });
-      const padded = {
-        x: rect.x - 30,
-        y: rect.y - 30,
-        width: rect.width + 60,
-        height: rect.height + 60,
-      };
-      const blocked =
-        onPitch ||
-        x < 20 ||
-        y < 20 ||
-        x > WORLD_WIDTH - 30 ||
-        y > WORLD_HEIGHT - 30 ||
-        solidRects.some((s) => rectCollision(padded, s)) ||
-        trees.some((t) =>
-          rectCollision(padded, {
-            x: t.x,
-            y: t.y,
-            width: t.size * 2,
-            height: t.size * 2,
-          })
-        );
-      if (!blocked) {
-        item.x = x;
-        item.y = y;
-        break;
-      }
-    }
-  });
+  restoreQuestProgress();
 
   const spawn = findSafeSpawn({ npcs, buildings: solidRects, trees });
   player.x = spawn.x;
@@ -675,13 +598,188 @@ async function startNewGame() {
 
   introMessageTimer = setTimeout(() => {
     showMessage(
-      "🔔 A distant bell echoes through the air… It reminds you of your sister Nandi, who always described mysterious ringing at the lighthouse.",
+      "🔔 Somewhere out past the point, faint through the haze, a bell. Then nothing.",
       4000
     );
   }, 5000);
 
   startingGame = false;
   startLoop();
+}
+
+// --- Quest items ---------------------------------------------------------------
+// Spawn one quest's things where its story says they belong: rope on the
+// shoreline and forest edge, the keeper's things and the clapper around the
+// lighthouse, markers toward the point, signs and lights at roadsides,
+// litter and notices around buildings. solidRects keeps everything
+// reachable; the bay keeps everything dry.
+function spawnItemsForQuest(npc) {
+  if (!npc?.quest) return [];
+  // never twice: a quest's things are out, or they've been found
+  if (items.some((i) => i.quest === npc.quest.id && !i.decor)) return [];
+  const fresh = spawnQuestItems(npc, items, {
+    solid: solidRects,
+    buildings,
+    trees,
+    roads,
+    lighthouse: LIGHTHOUSE,
+    bay: BAY,
+  });
+
+  // Themba's report-the-potholes quest: photo markers sit on real potholes
+  let photoIdx = 0;
+  fresh.forEach((item) => {
+    if (item.id === "photo" && potholes.length) {
+      const p = potholes[photoIdx++ % potholes.length];
+      item.x = p.x - item.size / 2;
+      item.y = p.y - item.size / 2;
+    }
+  });
+
+  // The kids' balls rolled off down the streets — scatter them along the
+  // road verges, away from the pitch they need bringing back to
+  fresh.forEach((item) => {
+    if (item.id !== "ball") return;
+    for (let tries = 0; tries < 300; tries++) {
+      const r = roads[Math.floor(Math.random() * roads.length)];
+      const horiz = r.width > r.height;
+      const off = 14 + Math.random() * 34;
+      const side = Math.random() < 0.5 ? -1 : 1;
+      const x = horiz
+        ? r.x + 40 + Math.random() * (r.width - 80)
+        : side < 0
+          ? r.x - off - item.size
+          : r.x + r.width + off;
+      const y = horiz
+        ? side < 0
+          ? r.y - off - item.size
+          : r.y + r.height + off
+        : r.y + 40 + Math.random() * (r.height - 80);
+      const rect = { x, y, width: item.size, height: item.size };
+      const onPitch =
+        pitch &&
+        rectCollision(rect, {
+          x: pitch.x - 30,
+          y: pitch.y - 30,
+          width: pitch.w + 60,
+          height: pitch.h + 60,
+        });
+      const padded = {
+        x: rect.x - 30,
+        y: rect.y - 30,
+        width: rect.width + 60,
+        height: rect.height + 60,
+      };
+      const blocked =
+        onPitch ||
+        x < 20 ||
+        y < 20 ||
+        x > WORLD_WIDTH - 30 ||
+        y > WORLD_HEIGHT - 30 ||
+        solidRects.some((s) => rectCollision(padded, s)) ||
+        trees.some((t) =>
+          rectCollision(padded, {
+            x: t.x,
+            y: t.y,
+            width: t.size * 2,
+            height: t.size * 2,
+          })
+        );
+      if (!blocked) {
+        item.x = x;
+        item.y = y;
+        break;
+      }
+    }
+  });
+
+  return fresh;
+}
+
+function placePitchDecorBalls() {
+  if (!pitch) return;
+  for (let i = 0; i < 3; i++) {
+    items.push({
+      id: "ball",
+      decor: true,
+      collected: false,
+      size: 10,
+      color: "#EC7063",
+      x: pitch.x + 40 + Math.random() * (pitch.w - 80),
+      y: pitch.y + 40 + Math.random() * (pitch.h - 80),
+    });
+  }
+}
+
+// --- Quest progress between runs ------------------------------------------------
+// A crash ends a shift, not the town's story. Accepted and finished quests
+// are kept, so the mystery never has to be done in one life.
+const QUEST_PROGRESS_KEY = "checkmateQuestProgress";
+
+function readQuestProgress() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(QUEST_PROGRESS_KEY) || "null");
+    return {
+      accepted: Array.isArray(raw?.accepted) ? raw.accepted : [],
+      completed: Array.isArray(raw?.completed) ? raw.completed : [],
+    };
+  } catch {
+    return { accepted: [], completed: [] };
+  }
+}
+
+function saveQuestProgress() {
+  const accepted = [];
+  const completed = [];
+  npcs.forEach((npc) => {
+    const q = npc.quest;
+    if (!q) return;
+    if (npc.completedQuests.includes(q.id)) completed.push(q.id);
+    else if (q.active) accepted.push(q.id);
+  });
+  try {
+    localStorage.setItem(
+      QUEST_PROGRESS_KEY,
+      JSON.stringify({ accepted, completed })
+    );
+  } catch {
+    /* ignore */
+  }
+}
+
+function restoreQuestProgress() {
+  const saved = readQuestProgress();
+  let stage = 0;
+
+  npcs.forEach((npc) => {
+    const q = npc.quest;
+    if (!q) return;
+    if (saved.completed.includes(q.id)) {
+      npc.completedQuests.push(q.id);
+      q.active = false;
+      q.completed = true;
+      npc.hasReactedToQuest = true; // they thanked you last time
+      if (npc.postQuestDialog.length) {
+        // what they say now is what they said after
+        npc.dialogQueue = [...npc.postQuestDialog];
+      }
+      const next = q.unlockId && npcs.find((n) => n.id === q.unlockId);
+      if (next) next.visible = true;
+      stage = Math.max(stage, STORY_STAGE_BY_QUEST[q.id] || 0);
+      if (q.id === "lost_play_balls") placePitchDecorBalls();
+    } else if (saved.accepted.includes(q.id)) {
+      q.active = true;
+      spawnItemsForQuest(npc);
+    }
+  });
+
+  if (stage) applyStoryStage(stage, { quiet: true });
+
+  // After the bell, Nandi keeps her welcome
+  if (saved.completed.includes("mystery_ring_bell")) {
+    const nandi = npcs.find((n) => n.id === "nandi");
+    if (nandi?.epilogueDialog) nandi.dialogQueue = [...nandi.epilogueDialog];
+  }
 }
 
 // --- Story stages ------------------------------------------------------------
@@ -700,7 +798,7 @@ const STAGE_KEYS = ["fragments", "routes", "keeper", "path", "bell"];
 
 let storyStage = 0;
 
-function applyStoryStage(stage) {
+function applyStoryStage(stage, { quiet = false } = {}) {
   if (stage <= storyStage) return;
   storyStage = stage;
   npcs.forEach((npc) => {
@@ -711,7 +809,8 @@ function applyStoryStage(stage) {
         npc.dialogQueue = [...lines];
         npc.hasTalked = false;
         // fresh lines re-arm the speech cue: this person knows something
-        npc.everTalked = false;
+        // (not when a new shift is only catching up on old news)
+        if (!quiet) npc.everTalked = false;
         break;
       }
     }
@@ -747,12 +846,15 @@ function runStoryFinale() {
 
   finaleBeat(2000, () => {
     sfx.bell();
-    showMessage("🔔 The bell. Deep and clear, rolling out over the bay.", 4200);
+    showMessage(
+      "🔔 The keeper hangs the clapper and swings. The bell, deep and clear, rolls out over the bay.",
+      4200
+    );
   });
 
   finaleBeat(6500, () => {
     showMessage(
-      "Doors open along the promenade. The whole town steps outside, looking up at the point.",
+      "Doors open all along the main road. The whole town steps outside, looking up at the point.",
       3800
     );
   });
@@ -1177,7 +1279,13 @@ function update(deltaTime = 1) {
       // linger and the conversation follows
       const speaking = npc.sayText && npc.sayUntil > performance.now();
       if (!npc.talking && !dialogManager.activeDialog && !speaking) {
-        npc.interact(player, dialogManager, { showMessage });
+        npc.interact(player, dialogManager, {
+          showMessage,
+          onAccept: (who) => {
+            spawnItemsForQuest(who);
+            saveQuestProgress();
+          },
+        });
       }
     }
     // Invulnerability frames protect here too, so a continued run isn't
@@ -1249,21 +1357,12 @@ function update(deltaTime = 1) {
 
       const stage = STORY_STAGE_BY_QUEST[completedQuest.id];
       if (stage) applyStoryStage(stage);
+      saveQuestProgress();
 
       // The balls stay where you dropped them: on the pitch, in play
       if (completedQuest.id === "lost_play_balls" && pitch) {
         player.inventory.ball = 0;
-        for (let i = 0; i < 3; i++) {
-          items.push({
-            id: "ball",
-            decor: true,
-            collected: false,
-            size: 10,
-            color: "#EC7063",
-            x: pitch.x + 40 + Math.random() * (pitch.w - 80),
-            y: pitch.y + 40 + Math.random() * (pitch.h - 80),
-          });
-        }
+        placePitchDecorBalls();
       }
 
       showMessage(
@@ -1273,14 +1372,14 @@ function update(deltaTime = 1) {
         5000
       );
 
-      // Promenade arc finale: the whole town comes out to celebrate.
+      // Main-road arc finale: the whole town comes out to celebrate.
       if (completedQuest.id === "community_notices") {
         setTimeout(() => {
           sfx.festival();
           addScore(75);
           spawnCelebrationCoins();
           showMessage(
-            "🎉 Lanterns flicker on along the promenade: music, laughter, the smell of a braai on the wind. The whole town has come out. +75 points!",
+            "🎉 Lanterns flicker on along the main road: music, laughter, the smell of a braai on the wind. The whole town has come out. +75 points!",
             9000
           );
         }, 2500);
@@ -1358,7 +1457,8 @@ function update(deltaTime = 1) {
         );
       } else {
         sfx.item();
-        showMessage(`🎉 Collected ${item.id}!`);
+        // what it is, in a line, when the story gave it one
+        showMessage(item.text || `🎉 Found a ${item.id}!`, item.text ? 6500 : 5000);
       }
     }
   });
@@ -1577,7 +1677,8 @@ function draw() {
       case "ball":
         drawBall(cx, cy, s / 2);
         return true;
-      case "sign": {
+      case "sign":
+      case "stallsign": {
         ctx.fillStyle = "#7a5a3a";
         ctx.fillRect(cx - 1, cy, 2, s * 0.5);
         ctx.fillStyle = "#58D68D";
@@ -1641,50 +1742,58 @@ function draw() {
         ctx.restore();
         return true;
       }
-      case "bell": {
+      case "clapper": {
+        // the bell's iron tongue: a shaft, a ring at the top, a heavy ball
         ctx.save();
         ctx.translate(cx, cy);
-        ctx.fillStyle = "#c9a24f";
+        ctx.rotate(0.6);
+        ctx.strokeStyle = "#4a4743";
+        ctx.lineWidth = s * 0.16;
+        ctx.lineCap = "round";
         ctx.beginPath();
-        ctx.moveTo(-s * 0.38, s * 0.28);
-        ctx.quadraticCurveTo(-s * 0.42, -s * 0.1, -s * 0.16, -s * 0.34);
-        ctx.quadraticCurveTo(0, -s * 0.5, s * 0.16, -s * 0.34);
-        ctx.quadraticCurveTo(s * 0.42, -s * 0.1, s * 0.38, s * 0.28);
-        ctx.closePath();
-        ctx.fill();
-        ctx.strokeStyle = "rgba(90, 65, 20, 0.7)";
-        ctx.lineWidth = 0.7;
+        ctx.moveTo(0, -s * 0.32);
+        ctx.lineTo(0, s * 0.22);
         ctx.stroke();
-        ctx.fillStyle = "#b08c3e";
-        ctx.fillRect(-s * 0.45, s * 0.28, s * 0.9, s * 0.14);
-        ctx.fillStyle = "#6d5518";
+        ctx.lineWidth = s * 0.08;
         ctx.beginPath();
-        ctx.arc(0, s * 0.5, s * 0.12, 0, Math.PI * 2);
+        ctx.arc(0, -s * 0.4, s * 0.1, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = "#5d5a55";
+        ctx.beginPath();
+        ctx.arc(0, s * 0.32, s * 0.2, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = "rgba(255, 240, 200, 0.55)";
-        ctx.fillRect(-s * 0.16, -s * 0.3, s * 0.1, s * 0.4);
+        ctx.fillStyle = "rgba(160, 90, 50, 0.55)"; // rust
+        ctx.beginPath();
+        ctx.arc(s * 0.06, s * 0.36, s * 0.09, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "rgba(220, 215, 205, 0.5)";
+        ctx.fillRect(-s * 0.04, -s * 0.24, s * 0.04, s * 0.34);
         ctx.restore();
         return true;
       }
-      case "fragment": {
+      case "rope": {
+        // a salt-bleached length of bell rope, loosely coiled
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(((cx * 7) % 6) * 0.5);
-        ctx.fillStyle = "#8e6fae";
+        ctx.strokeStyle = "#b9925a";
+        ctx.lineWidth = s * 0.14;
+        ctx.lineCap = "round";
         ctx.beginPath();
-        ctx.moveTo(-s * 0.4, s * 0.3);
-        ctx.lineTo(-s * 0.1, -s * 0.45);
-        ctx.lineTo(s * 0.35, -s * 0.15);
-        ctx.lineTo(s * 0.25, s * 0.35);
-        ctx.closePath();
-        ctx.fill();
-        ctx.strokeStyle = "rgba(50, 30, 70, 0.7)";
-        ctx.lineWidth = 0.6;
+        ctx.arc(0, 0, s * 0.36, 0.3, Math.PI * 2 - 0.2);
         ctx.stroke();
-        ctx.strokeStyle = "rgba(230, 215, 250, 0.8)";
         ctx.beginPath();
-        ctx.moveTo(-s * 0.1, -s * 0.45);
-        ctx.lineTo(-s * 0.05, s * 0.3);
+        ctx.arc(0, 0, s * 0.18, 0, Math.PI * 1.7);
+        ctx.stroke();
+        // the frayed tail
+        ctx.beginPath();
+        ctx.moveTo(s * 0.34, s * 0.1);
+        ctx.lineTo(s * 0.56, s * 0.3);
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(90, 60, 30, 0.55)";
+        ctx.lineWidth = 0.6;
+        ctx.beginPath();
+        ctx.arc(0, 0, s * 0.36, 0.3, Math.PI * 2 - 0.2);
         ctx.stroke();
         ctx.restore();
         return true;
@@ -2167,6 +2276,9 @@ window.__cm = {
   getPotholeSlow: () => potholeSlowTimer,
   getRockSlow: () => rockSlowTimer,
   getItems: () => items,
+  // tests: put every quest's things out without accepting anything
+  spawnAllQuestItems: () => npcs.forEach((n) => spawnItemsForQuest(n)),
+  getQuestProgress: () => readQuestProgress(),
   getCoins: () => coins,
   getBuildings: () => buildings,
   getTrees: () => trees,

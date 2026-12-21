@@ -34,6 +34,10 @@ const npcsOnRoad = await page.evaluate(() => {
 // (checked before parkNpcs moves everyone)
 const townScape = await page.evaluate(() => {
   const cm = window.__cm;
+  // Quest things only go out once asked for: nothing is lying around at
+  // the start, then every quest's things land where their stories say
+  const itemsAtStart = cm.getItems().filter((i) => !i.decor).length;
+  cm.spawnAllQuestItems();
   const roads = cm.getRoads();
   const props = cm.getProps();
   const pitch = cm.getPitch();
@@ -45,6 +49,7 @@ const townScape = await page.evaluate(() => {
       (r) => x + w > r.x && x < r.x + r.width && y + h > r.y && y < r.y + r.height
     );
   return {
+    itemsAtStart,
     propCount: props.length,
     propsOnRoad: props.filter((p) => onRoad(p.x, p.y, p.w, p.h)).length,
     pitchPlaced: !!pitch,
@@ -74,14 +79,20 @@ const townScape = await page.evaluate(() => {
         );
       return {
         clues: byId("clue").every((i) => nearPt(i, lh.x, lh.y, 470)),
-        bell: byId("bell").every((i) => nearPt(i, lh.x, lh.y, 470)),
-        roadside: ["sign", "light"].every((id) =>
+        clapper:
+          byId("clapper").length === 1 &&
+          byId("clapper").every((i) => nearPt(i, lh.x, lh.y, 470)),
+        // every found thing carries its own line
+        worded: ["rope", "clue", "clapper", "marker", "sign", "stallsign", "litter", "notice", "light"].every(
+          (id) => byId(id).length > 0 && byId(id).every((i) => !!i.text)
+        ),
+        roadside: ["sign", "stallsign", "light"].every((id) =>
           byId(id).every((i) => nearRoad(i, 60))
         ),
         markersSw: byId("marker").every(
           (i) => nearRoad(i, 60) && i.x < 2180 && i.y > 1420
         ),
-        fragments: byId("fragment").every(
+        rope: byId("rope").every(
           (i) =>
             (bay.enabled &&
               Math.hypot(i.x, i.y - 3600) <
@@ -478,6 +489,7 @@ const ok =
   !townScape.pitchOnRoad &&
   townScape.keeperAtLighthouse &&
   townScape.bayClear &&
+  townScape.itemsAtStart === 0 &&
   Object.values(townScape.themed).every(Boolean) &&
   townScape.ballsOffPitch &&
   world.potholeCount > 0 &&

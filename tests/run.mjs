@@ -8,6 +8,7 @@ const BROWSER_TESTS = [
   "smoke",
   "gameplay",
   "story",
+  "progress",
   "continue",
   "rain",
   "town",

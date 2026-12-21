@@ -63,7 +63,7 @@ export class NPC {
     return dx * dx + dy * dy <= range * range;
   }
 
-  interact(player, dialogManager, { showMessage }) {
+  interact(player, dialogManager, { showMessage, onAccept } = {}) {
     if (!this.visible) return false;
     const now = performance.now();
     if (now - this.lastTalkTime < 500) return false;
@@ -98,6 +98,9 @@ export class NPC {
           callback: () => {
             this.currentQuest.active = true;
             sfx.accept();
+            // the world puts this quest's things out only now, so nothing
+            // can be found before someone asks for it
+            if (onAccept) onAccept(this);
 
             if (showMessage) {
               showMessage(
@@ -173,6 +176,16 @@ export class NPC {
         this.completedQuests.push(this.currentQuest.id);
         this.currentQuest.active = false;
         this.currentQuest.completed = true;
+
+        // What was found is handed over: it can't count toward a later
+        // quest that asks for the same kind of thing
+        const { item, amount } = this.currentQuest.params || {};
+        if (this.currentQuest.type === "collect" && item && player.inventory) {
+          player.inventory[item] = Math.max(
+            0,
+            (player.inventory[item] || 0) - (amount || 0)
+          );
+        }
 
         // 🔹 Unlock the next NPC in the chain, straight from quest data
         if (this.currentQuest.unlockId) {

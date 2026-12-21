@@ -18,7 +18,7 @@ const started = await startGame(page);
 await parkNpcs(page);
 
 // Complete the final quest directly: reveal the keeper, activate his
-// quest, hand the player the bell.
+// quest, hand the player the clapper.
 const setup = await page.evaluate(async () => {
   const cm = window.__cm;
   const frame = () => new Promise((r) => requestAnimationFrame(r));
@@ -26,7 +26,7 @@ const setup = await page.evaluate(async () => {
   const keeper = cm.getNpcs().find((n) => n.id === "lighthouse_keeper");
   keeper.visible = true;
   keeper.currentQuest.active = true;
-  cm.player.inventory = { bell: 1 };
+  cm.player.inventory = { clapper: 1 };
   await frame();
   await frame();
   await frame();
