@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, story-fixes-baseline]
   pull_request:
 
 jobs:
