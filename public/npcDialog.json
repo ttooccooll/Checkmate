@@ -17,7 +17,7 @@
     },
     "postQuestDialog": [
       "So he's still writing it all down.",
-      "Still doing his job, with nobody watching.",
+      "And he kept your father's page dry, all these years.",
       "Hlokomela looks after the bottom of the path up there. Start with her."
     ],
     "quest": {
@@ -34,7 +34,7 @@
       "itemLines": [
         "📒 A ledger page, wet and wrinkled. Boat names and times, all in the same small, neat hand.",
         "🔧 A spanner worn smooth where a hand holds it. Someone still uses this.",
-        "📒 Another ledger page. The dates on this one are from last month."
+        "📒 An old page, kept dry in a plastic sleeve. One boat out at 4:10 in the morning, in fog. No return time. The name beside it is your father's."
       ]
     }
   },
@@ -97,7 +97,7 @@
     },
     "postQuestDialog": [
       "Those markers showed people the quickest way to the water when the bell went.",
-      "Places don't forget things. People do.",
+      "The last time it rang nineteen, it never rang three after. I stopped counting then.",
       "Thabo knew the keeper, back when anyone did."
     ],
     "quest": {
@@ -251,12 +251,13 @@
     "postQuestDialog": [
       "That's bell rope. Nobody's used rope that thick since the boats went over to engines.",
       "So it's real. I wasn't hearing things.",
+      "Last time I heard it properly, we were small, standing on the beach with Ma. You won't remember.",
       "Kagiso's old enough to remember what the bell was for. Ask him."
     ],
     "epilogueDialog": [
       "You heard it too, right? The whole town did.",
-      "They rang it for the ones who didn’t come home.",
-      "This time it rang for one who did.",
+      "The last time it rang like that, it was nineteen strokes. That was for Dad.",
+      "This time it rang three. For you.",
       "Welcome home."
     ],
     "quest": {
@@ -539,7 +540,8 @@
     "hidden": true,
     "dialog": [
       "So. Someone finally followed the sound.",
-      "I know your face. You stand the way your sister does, like you're already halfway to the next place.",
+      "I know your face. You stand the way your father did, like you're already halfway to the next place.",
+      "I rang nineteen for him. Your mother stood on the beach till dark. I never got to ring three.",
       "I kept the light long after the town stopped looking up.",
       "The rope rotted in '09. The winch seized the year after, and the clapper went down the rocks with it.",
       "On fog nights I hit the bell with a hammer. It doesn't carry past the point.",
